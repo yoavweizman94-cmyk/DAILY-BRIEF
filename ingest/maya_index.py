@@ -550,13 +550,44 @@ def harvest(s: MayaSession, a: date, b: date, idx: dict, cover: set[str],
 
 
 def run_recent(days: int) -> int:
+    """החלון העדכני, מהצנרת השעתית.
+
+    **403 חולף מה-WAF אינו מפיל את האינדקס.** בשבוע הדוחות (26–27/11/2026) האוסף
+    נפל ב-21 מתוך 24 ריצות. היו 1,157–1,337 דיווחים בחלון, והוא פוצל עד יום בודד.
+    העימוד של היום הכבד נחסם ב-403 באמצע. שלושת הניסיונות של _post, אחרי 3 ו-6
+    שניות, לא הספיקו, והחריגה הפילה את הריצה לפני save_index — גם מה שכבר נאסף אבד.
+    עכשיו זה כמו במילוי אחורה: THROTTLE בין עמודים, ובכשל המתנה וסשן חדש שזורע
+    מחדש את עוגיות ה-WAF. מה שנאסף נשמר גם כשהניסיון האחרון נכשל, והיציאה היא 1,
+    כדי שהאזהרה בצנרת תופיע.
+    """
     cover = coverage_names()
     idx = load_index(cover)
     before = len(idx)
-    s = MayaSession()
     today = date.today()
-    added = harvest(s, today - timedelta(days=days - 1), today, idx, cover)
+    err = None
+    for attempt in range(MAX_RETRIES + 1):
+        try:
+            harvest(MayaSession(throttle_sec=THROTTLE),
+                    today - timedelta(days=days - 1), today, idx, cover)
+            err = None
+            break
+        except Exception as exc:  # noqa: BLE001 — 403 מה-WAF, או תקלת רשת
+            err = exc
+            if attempt == MAX_RETRIES:
+                break
+            code = getattr(getattr(exc, "response", None), "status_code", None)
+            wait = 30 * (attempt + 1)
+            print(f"  אינדקס: {code or type(exc).__name__} — סשן חדש בעוד {wait}s",
+                  file=sys.stderr)
+            time.sleep(wait)
     save_index(idx)
+    added = len(idx) - before
+    if err is not None:
+        code = getattr(getattr(err, "response", None), "status_code", None)
+        print(f"אינדקס דוחות: נעצר אחרי {MAX_RETRIES + 1} ניסיונות "
+              f"({code or type(err).__name__}) — נשמרו +{added} שנאספו עד אז",
+              file=sys.stderr)
+        return 1
     print(f"אינדקס דוחות: +{added} חדשים, {len(idx)} סה\"כ "
           f"(היו {before}, חלון {days} ימים)")
     return 0

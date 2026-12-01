@@ -1021,7 +1021,9 @@ def sector_depth(md: str) -> list[tuple[str, int, int, float, int]]:
         if h:
             flush_item()
             flush_sec()
-            cur = h.group(1).strip()
+            # גרשיים עבריים בכותרת ("## נדל״ן ובנייה") הם אותו סעיף. ב-27/11/2026 הנעילה
+            # נמדדה כ"0 אייטמים בנדל"ן" כשהיו בה חמישה מלאים, כי המפתח כאן במירכאות.
+            cur = h.group(1).strip().replace("״", '"')
             items = 0
             continue
         if cur not in SECTOR_MIN:

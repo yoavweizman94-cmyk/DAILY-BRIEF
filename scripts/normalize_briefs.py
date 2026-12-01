@@ -146,6 +146,14 @@ def fix(path: Path, *, gmail: bool = True, files: bool = True) -> tuple[list[str
             lines[i] = HEADING_NOTES.sub("", line).rstrip()
             done.append(f"הערה בכותרת: {lines[i].lstrip('# ')[:30]}")
 
+    # **כותרת סעיף נכתבת כמו בבלוק הפורמט, במירכאות.** ב-27/11/2026 הנעילה כתבה
+    # "## נדל״ן ובנייה" בגרשיים עבריים, ומדידת העומק ב-site/build.py רשמה את מודול
+    # הליבה כחסר. בגוף הטקסט הגרשיים נשארים; רק כותרת הסעיף מיושרת.
+    for i, line in enumerate(lines):
+        if line.startswith("## ") and "״" in line:
+            lines[i] = line.replace("״", '"')
+            done.append(f"גרשיים בכותרת: {lines[i][3:33]}")
+
     text = "\n".join(lines)
     text, counts = leaks(text, gmail=gmail, files=files)
     if counts["gmail"]:
