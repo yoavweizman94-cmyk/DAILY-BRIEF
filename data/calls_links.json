@@ -32,17 +32,6 @@
   ],
   "others": []
  },
- "1775472": {
-  "link": null,
-  "certain": false,
-  "known": [],
-  "others": [
-   "http://towersemi.com/",
-   "http://finance.yahoo.com/q?s=tsem&d=t",
-   "https://ir.towersemi.com/",
-   "http://www.towersemi.com/"
-  ]
- },
  "1775400": {
   "link": "https://register-conf.media-server.com/register/BIf60e72c108f7438789f445795b04ba52",
   "certain": true,
@@ -290,14 +279,6 @@
   "known": [
    "https://urldefense.proofpoint.com/v2/url?u=https-3A__us06web.zoom.us_webinar_register_WN-5F2skMv0jZTk6uE61IKBmSlQ&d=DwMGaQ&c=euGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&r=aREQyGFFwrvO9gXb0xBp6_EIxauOGpZ5j8OJUAvqARY&m=fmmi4FPfae0zW3kqJye36OQsRR9m8pwrYOQ6A4Vb8fR0zz2weAc0iguDVYuOwTZ9&s=FlJnxUkQjheVOBCtrVM62VIRuyw2YnaizHcxUFMbkQA&e=",
    "https://us06web.zoom.us/webinar/register/WN_OYCj0N_tR7-xjNbXSJkUOA"
-  ],
-  "others": []
- },
- "1778671": {
-  "link": "https://us06web.zoom.us/webinar/register/WN_ReY_ZHbYQ4KfjF0IzMKMTQ",
-  "certain": true,
-  "known": [
-   "https://us06web.zoom.us/webinar/register/WN_ReY_ZHbYQ4KfjF0IzMKMTQ"
   ],
   "others": []
  },
