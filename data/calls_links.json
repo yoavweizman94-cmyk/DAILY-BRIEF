@@ -1,14 +1,4 @@
 {
- "1770825": {
-  "link": null,
-  "certain": false,
-  "known": [],
-  "others": [
-   "https://www.globenewswire.com/Tracker?data=HsM23zHymUoMhwuuTyVFzqauhEoglufVwHPJFsxzmDZD67WMmsbM4HFW74xHBNuzBbjNrYdcvXsJO1Sk30DMJg==",
-   "https://www.globenewswire.com/Tracker?data=HsM23zHymUoMhwuuTyVFzuetSOl7_McgCGRwzd7DjnjAzz6xR9jmGEDK3-hJAnL4CrYCM6DZqSTmOUxUn20jVw==",
-   "https://www.globenewswire.com/Tracker?data=HsM23zHymUoMhwuuTyVFzv1OnqtR0ixPV2StV7oirc0MRbisGiAkm74mri4QjLRaUE0SB3MJdBh1nwhET3lBbw=="
-  ]
- },
  "1773509": {
   "link": null,
   "certain": false,
@@ -32,20 +22,6 @@
   ],
   "others": []
  },
- "1775400": {
-  "link": "https://register-conf.media-server.com/register/BIf60e72c108f7438789f445795b04ba52",
-  "certain": true,
-  "known": [
-   "https://register-conf.media-server.com/register/BIf60e72c108f7438789f445795b04ba52",
-   "https://edge.media-server.com/mmc/p/xho8qjz7",
-   "https://enlightenergy-com.zoom.us/webinar/register/WN_PWB4sBeuST-GBSN6mwXkRA#/registration"
-  ],
-  "others": [
-   "https://link.accessidoc.com/BwzjKLOA6gHCAfOMwPU-RyeUjDPHcrbDLleO2mdqOwmLMyWJWPttnzxLkRO-wjYbW5rmiu3Fa_4iwYiLvDdYfstfNa",
-   "https://enlightenergy.com/data/financial-reports/",
-   "https://enlightenergy.com/events/"
-  ]
- },
  "1775348": {
   "link": null,
   "certain": false,
@@ -66,14 +42,6 @@
   "link": null,
   "certain": false,
   "known": [],
-  "others": []
- },
- "1776443": {
-  "link": "https://us02web.zoom.us/webinar/register/WN_Wjc2Ji_9QKm8MbWwWEzWzg",
-  "certain": true,
-  "known": [
-   "https://us02web.zoom.us/webinar/register/WN_Wjc2Ji_9QKm8MbWwWEzWzg"
-  ],
   "others": []
  },
  "1776702": {
