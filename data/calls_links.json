@@ -63,18 +63,6 @@
   ],
   "others": []
  },
- "1777047": {
-  "link": null,
-  "certain": false,
-  "known": [],
-  "others": [
-   "http://www.audiocodes.com/investors-lobby",
-   "http://blog.audiocodes.com/",
-   "http://www.linkedin.com/companies/audiocodes",
-   "https://x.com/audiocodes",
-   "http://www.facebook.com/audiocodes"
-  ]
- },
  "1777036": {
   "link": "https://www.veidan-conferencing.com/opc",
   "certain": true,
@@ -208,28 +196,6 @@
   "known": [],
   "others": [
    "http://www.cgen.com/"
-  ]
- },
- "1778307": {
-  "link": null,
-  "certain": false,
-  "known": [],
-  "others": [
-   "http://www.nice.com/",
-   "https://www.nice.com/company/investors/ir-events",
-   "https://www.nice.com/",
-   "http://www.nice.com/nice-trademarks"
-  ]
- },
- "1778339": {
-  "link": "https://event.choruscall.com/mediaframe/webcast.html?webcastid=MlIn7tTU",
-  "certain": true,
-  "known": [
-   "https://event.choruscall.com/mediaframe/webcast.html?webcastid=MlIn7tTU"
-  ],
-  "others": [
-   "https://dpregister.com/DiamondPassRegistration/register?confirmationNumber=10212839&linkSecurityString=10523a0994b",
-   "http://www.opko.com/"
   ]
  },
  "1778498": {
