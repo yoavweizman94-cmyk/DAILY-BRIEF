@@ -1,19 +1,4 @@
 {
- "1773509": {
-  "link": null,
-  "certain": false,
-  "known": [],
-  "others": []
- },
- "1774121": {
-  "link": null,
-  "certain": false,
-  "known": [],
-  "others": [
-   "https://www.nyse.com/quote/XNYS:ORA",
-   "https://investor.ormat.com/corporate-profile/"
-  ]
- },
  "1774731": {
   "link": "https://us06web.zoom.us/j/86215803563?pwd=daQfOSlilQXWAqoOBiPaZq4ewMZEr4.1",
   "certain": true,
@@ -126,14 +111,6 @@
   "known": [],
   "others": []
  },
- "1777861": {
-  "link": "https://protect.checkpoint.com/v2/r02/___https://us02web.zoom.us/webinar/register/WN_gnsWb__aRB6_l7kyjDRvJw___.Y3AxZTplbGFsY2hlY2twb2ludDpjOm86ODZlMWI3ZDRiNTdhMDQ3MWZkYTMyODA1ODMzOGQ0M2Y6NzozNTBiOmViZmUxODYxYjUyNDgzMjdmYzYyYmQ4NmY2NTUzNjI2ZWYyNTFiMzVmZWUzYTExMzZiM2Y2MGZkYTJlNmY0M2Q6aDpUOkY",
-  "certain": true,
-  "known": [
-   "https://protect.checkpoint.com/v2/r02/___https://us02web.zoom.us/webinar/register/WN_gnsWb__aRB6_l7kyjDRvJw___.Y3AxZTplbGFsY2hlY2twb2ludDpjOm86ODZlMWI3ZDRiNTdhMDQ3MWZkYTMyODA1ODMzOGQ0M2Y6NzozNTBiOmViZmUxODYxYjUyNDgzMjdmYzYyYmQ4NmY2NTUzNjI2ZWYyNTFiMzVmZWUzYTExMzZiM2Y2MGZkYTJlNmY0M2Q6aDpUOkY"
-  ],
-  "others": []
- },
  "1777898": {
   "link": "https://us06web.zoom.us/webinar/register/WN_ueYHunG8TWW5xIt3bwPn0w",
   "certain": true,
@@ -216,17 +193,6 @@
   ],
   "others": []
  },
- "1779127": {
-  "link": "https://us02web.zoom.us/webinar/register/WN_ZVioRpYSTg6ebgJxlydJLA",
-  "certain": true,
-  "known": [
-   "https://us02web.zoom.us/webinar/register/WN_ZVioRpYSTg6ebgJxlydJLA"
-  ],
-  "others": [
-   "https://www.mlrn.co.il/",
-   "https://link.accessidoc.com/MVqkMiKjoWw9uDKcBaFr0qtsYFEq487ywiKSnq-80NbA4Rw7hmGVfxQ7xxAv-HBvEmowIaHHgLQEwTU_2bvcFEZfK2"
-  ]
- },
  "1779198": {
   "link": "https://protect.checkpoint.com/v2/r02/___https:/us02web.zoom.us/webinar/register/WN_BH2AMCv4Q566j89w7D0Uqg___.YzJlOm1laXRhcmxhdzpjOm86ZTJlOGY5YmNjMmRlNTY5NjBhZWI0YWU5NDhhNjM4OWY6Nzo4ZDFmOjA5YTg2ZWI1NWJkNzc2OWE3NjQ1YWMxMTg0MmExOTZkNTQ2OGFjMzQ3YzYxMjIxNzliNzBjYTg2MmFmYTEyZjE6aDpGOkY",
   "certain": true,
@@ -260,12 +226,6 @@
   "others": [
    "https://ir.bezeq.co.il/"
   ]
- },
- "1779541": {
-  "link": "https://www.globenewswire.com/Tracker?data=4lI8A6uXdOrA-ho2oD941bpglct3ZOP1tn6HyuUitMZU88YaE3GlnJsYcEWUWceDfS3dDBDZwmlZiSYDY29pvdiDhMRatNTdGgbzIBfequ4=",
-  "certain": false,
-  "known": [],
-  "others": []
  },
  "1779573": {
   "link": "https://www.veidan-conferencing.com/fibi",
