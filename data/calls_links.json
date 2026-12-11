@@ -7,12 +7,6 @@
   ],
   "others": []
  },
- "1775348": {
-  "link": null,
-  "certain": false,
-  "known": [],
-  "others": []
- },
  "1775239": {
   "link": "https://us02web.zoom.us/webinar/register/WN_uCvPuJ87QAW7RfOuv2lBhA",
   "certain": true,
@@ -22,12 +16,6 @@
   "others": [
    "https://www.mivnegroup.co.il/financial/"
   ]
- },
- "1776294": {
-  "link": null,
-  "certain": false,
-  "known": [],
-  "others": []
  },
  "1776702": {
   "link": "https://us02web.zoom.us/webinar/register/WN_Ku8h35eER-yU-Gjs0NzLow",
@@ -111,36 +99,6 @@
   "known": [],
   "others": []
  },
- "1777898": {
-  "link": "https://us06web.zoom.us/webinar/register/WN_ueYHunG8TWW5xIt3bwPn0w",
-  "certain": true,
-  "known": [
-   "https://us06web.zoom.us/webinar/register/WN_ueYHunG8TWW5xIt3bwPn0w"
-  ],
-  "others": [
-   "http://www.partner.co.il/en/Investors-Relations/lobby",
-   "https://link.accessidoc.com/zcv98HVC-sFkF_GJHtYgMIrIcMbsvo8Ax0PZpJE-N3L8HGvW4-2zDoqHmhQVm5VD9woYa6OeAiSpMp4-0cs51XdJtf"
-  ]
- },
- "1777881": {
-  "link": "https://us02web.zoom.us/webinar/register/WN_MwTMge7lQ_SKBG2R4YETWg#/",
-  "certain": true,
-  "known": [
-   "https://us02web.zoom.us/webinar/register/WN_MwTMge7lQ_SKBG2R4YETWg#/"
-  ],
-  "others": [
-   "http://www.energix-group.com/"
-  ]
- },
- "1777906": {
-  "link": "https://us06web.zoom.us/webinar/register/WN_03Ulzmx4R5m0OqBEVlS4GQ",
-  "certain": true,
-  "known": [
-   "https://us06web.zoom.us/webinar/register/WN_03Ulzmx4R5m0OqBEVlS4GQ",
-   "https://us06web.zoom.us/webinar/register/WN_hUwaVL_HSualGHL8YeSN3Q"
-  ],
-  "others": []
- },
  "1777917": {
   "link": "https://us02web.zoom.us/webinar/register/WN_lVk-4fxIRLSIvbbSguLxNQ",
   "certain": true,
@@ -165,56 +123,6 @@
   ],
   "others": [
    "http://www.ackerstein.co.il/profile"
-  ]
- },
- "1777990": {
-  "link": "https://veidan.activetrail.biz/compugenq3-2026",
-  "certain": false,
-  "known": [],
-  "others": [
-   "http://www.cgen.com/"
-  ]
- },
- "1778498": {
-  "link": "https://us06web.zoom.us/webinar/register/WN_2skMv0jZTk6uE61IKBmSlQ",
-  "certain": true,
-  "known": [
-   "https://us06web.zoom.us/webinar/register/WN_2skMv0jZTk6uE61IKBmSlQ",
-   "https://us06web.zoom.us/webinar/register/WN_OYCj0N_tR7-xjNbXSJkUOA"
-  ],
-  "others": []
- },
- "1778497": {
-  "link": "https://urldefense.proofpoint.com/v2/url?u=https-3A__us06web.zoom.us_webinar_register_WN-5F2skMv0jZTk6uE61IKBmSlQ&d=DwMGaQ&c=euGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&r=aREQyGFFwrvO9gXb0xBp6_EIxauOGpZ5j8OJUAvqARY&m=fmmi4FPfae0zW3kqJye36OQsRR9m8pwrYOQ6A4Vb8fR0zz2weAc0iguDVYuOwTZ9&s=FlJnxUkQjheVOBCtrVM62VIRuyw2YnaizHcxUFMbkQA&e=",
-  "certain": true,
-  "known": [
-   "https://urldefense.proofpoint.com/v2/url?u=https-3A__us06web.zoom.us_webinar_register_WN-5F2skMv0jZTk6uE61IKBmSlQ&d=DwMGaQ&c=euGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&r=aREQyGFFwrvO9gXb0xBp6_EIxauOGpZ5j8OJUAvqARY&m=fmmi4FPfae0zW3kqJye36OQsRR9m8pwrYOQ6A4Vb8fR0zz2weAc0iguDVYuOwTZ9&s=FlJnxUkQjheVOBCtrVM62VIRuyw2YnaizHcxUFMbkQA&e=",
-   "https://us06web.zoom.us/webinar/register/WN_OYCj0N_tR7-xjNbXSJkUOA"
-  ],
-  "others": []
- },
- "1779198": {
-  "link": "https://protect.checkpoint.com/v2/r02/___https:/us02web.zoom.us/webinar/register/WN_BH2AMCv4Q566j89w7D0Uqg___.YzJlOm1laXRhcmxhdzpjOm86ZTJlOGY5YmNjMmRlNTY5NjBhZWI0YWU5NDhhNjM4OWY6Nzo4ZDFmOjA5YTg2ZWI1NWJkNzc2OWE3NjQ1YWMxMTg0MmExOTZkNTQ2OGFjMzQ3YzYxMjIxNzliNzBjYTg2MmFmYTEyZjE6aDpGOkY",
-  "certain": true,
-  "known": [
-   "https://protect.checkpoint.com/v2/r02/___https:/us02web.zoom.us/webinar/register/WN_BH2AMCv4Q566j89w7D0Uqg___.YzJlOm1laXRhcmxhdzpjOm86ZTJlOGY5YmNjMmRlNTY5NjBhZWI0YWU5NDhhNjM4OWY6Nzo4ZDFmOjA5YTg2ZWI1NWJkNzc2OWE3NjQ1YWMxMTg0MmExOTZkNTQ2OGFjMzQ3YzYxMjIxNzliNzBjYTg2MmFmYTEyZjE6aDpGOkY"
-  ],
-  "others": []
- },
- "1779151": {
-  "link": "https://link.accessidoc.com/ReqlcKYlkB1tZRWTxlcdrRiswRaRga1P0OxqZfBUM_qnwaw3yd14XevqGPzT0r5kpTmnyG52nw0p97xY6krS60azws",
-  "certain": false,
-  "known": [],
-  "others": []
- },
- "1779280": {
-  "link": "https://zoom.us/webinar/register/WN_UQSyWYTNQkiB-_0YCrPI1w",
-  "certain": true,
-  "known": [
-   "https://zoom.us/webinar/register/WN_UQSyWYTNQkiB-_0YCrPI1w"
-  ],
-  "others": [
-   "https://www.pcb-technologies.com/"
   ]
  },
  "1778250": {
