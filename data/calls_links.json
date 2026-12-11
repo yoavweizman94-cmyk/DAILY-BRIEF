@@ -36,18 +36,6 @@
   ],
   "others": []
  },
- "1777036": {
-  "link": "https://www.veidan-conferencing.com/opc",
-  "certain": true,
-  "known": [
-   "https://www.veidan-conferencing.com/opc",
-   "https://www.veidan-conferencing.com/opcen"
-  ],
-  "others": [
-   "https://www.opc-energy.com/",
-   "http://www.opc-energy.com/en"
-  ]
- },
  "1777103": {
   "link": "https://matrix-globalservices.zoom.us/webinar/register/WN_ZdKd7jBxQWmKP9rJaJBFTg",
   "certain": true,
@@ -58,14 +46,6 @@
    "https://www.matrix-globalservices.com/",
    "https://link.accessidoc.com/lNvyv4gYo5TkrlKXc5ISNaaQ91VhDCZqirVADWeXAjHtPxmJ59HNmehaTwWJfqJgCr0rGdm8YO-8J8d1RsVH8kBGt1"
   ]
- },
- "1777461": {
-  "link": "https://us02web.zoom.us/webinar/register/WN_lVk-4fxIRLSIvbbSguLxNQ",
-  "certain": true,
-  "known": [
-   "https://us02web.zoom.us/webinar/register/WN_lVk-4fxIRLSIvbbSguLxNQ"
-  ],
-  "others": []
  },
  "1777281": {
   "link": "https://us02web.zoom.us/webinar/register/WN_NgZCX7gTSKOJgqgjZBDCvw",
@@ -99,14 +79,6 @@
   "known": [],
   "others": []
  },
- "1777917": {
-  "link": "https://us02web.zoom.us/webinar/register/WN_lVk-4fxIRLSIvbbSguLxNQ",
-  "certain": true,
-  "known": [
-   "https://us02web.zoom.us/webinar/register/WN_lVk-4fxIRLSIvbbSguLxNQ"
-  ],
-  "others": []
- },
  "1777468": {
   "link": "https://us02web.zoom.us/webinar/register/WN_qyNRwdbvQ-6E5yOb-uBaLw",
   "certain": true,
@@ -123,26 +95,6 @@
   ],
   "others": [
    "http://www.ackerstein.co.il/profile"
-  ]
- },
- "1778250": {
-  "link": "https://us06web.zoom.us/j/5505984141?pwd=aX849tJ122cwzKuZxhmZMYRuwYboqZ.1&omn=82163134207",
-  "certain": true,
-  "known": [
-   "https://us06web.zoom.us/j/5505984141?pwd=aX849tJ122cwzKuZxhmZMYRuwYboqZ.1&omn=82163134207"
-  ],
-  "others": [
-   "https://ir.bezeq.co.il/"
-  ]
- },
- "1779573": {
-  "link": "https://www.veidan-conferencing.com/fibi",
-  "certain": true,
-  "known": [
-   "https://www.veidan-conferencing.com/fibi"
-  ],
-  "others": [
-   "https://www.fibi.co.il/private/general/financialreports/reports/reports2026/"
   ]
  },
  "1778592": {
