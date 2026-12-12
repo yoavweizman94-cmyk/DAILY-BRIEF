@@ -17,17 +17,6 @@
    "https://www.mivnegroup.co.il/financial/"
   ]
  },
- "1776702": {
-  "link": "https://us02web.zoom.us/webinar/register/WN_Ku8h35eER-yU-Gjs0NzLow",
-  "certain": true,
-  "known": [
-   "https://us02web.zoom.us/webinar/register/WN_Ku8h35eER-yU-Gjs0NzLow"
-  ],
-  "others": [
-   "https://afi-properties.com/",
-   "https://afi-properties.com"
-  ]
- },
  "1776723": {
   "link": "https://us02web.zoom.us/webinar/register/WN_11X310cISayPkosVBls0Dw",
   "certain": true,
@@ -97,14 +86,6 @@
    "http://www.ackerstein.co.il/profile"
   ]
  },
- "1778592": {
-  "link": "https://events.q4inc.com/attendee/792571252",
-  "certain": false,
-  "known": [],
-  "others": [
-   "http://www.sec.gov/"
-  ]
- },
  "1779200": {
   "link": "https://malamteam.zoom.us/webinar/register/WN_JnGfr06QRDS3QYJ6CqhkbA",
   "certain": true,
@@ -153,14 +134,6 @@
   "others": [
    "https://www.paz.co.il/he-IL/home"
   ]
- },
- "1780097": {
-  "link": "https://us06web.zoom.us/webinar/register/WN_XgVmprRBRWu-42De0l-SdQ#/registration",
-  "certain": true,
-  "known": [
-   "https://us06web.zoom.us/webinar/register/WN_XgVmprRBRWu-42De0l-SdQ#/registration"
-  ],
-  "others": []
  },
  "1778153": {
   "link": null,
