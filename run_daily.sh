@@ -395,7 +395,7 @@ claude -p "$PROMPT" \
   --output-format stream-json --verbose \
   --mcp-config config/mcp.brief.json --strict-mcp-config \
   --permission-mode acceptEdits \
-  --allowedTools "Read,Write,Edit,Glob,Grep,Skill,WebFetch,Bash(python:*),mcp__israel-statistics__*,mcp__nadlan__*" \
+  --allowedTools "Read,Write,Edit,Glob,Grep,Skill,WebFetch,Bash(python:*),mcp__nadlan__*" \
   --disallowedTools "Agent,Task,WebSearch,ToolSearch,Read(//home/runner/.claude/**),Read(~/.claude/**),Read(./output/meetings/**),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(sed:*),Bash(awk:*),Bash(jq:*),Bash(grep:*),Bash(rg:*),Bash(find:*),Bash(ls:*),Bash(wc:*),Bash(sort:*),Bash(git:*)" \
   --model "$BRIEF_MODEL" --max-budget-usd "$BRIEF_MAX_USD" \
   | python scripts/claude_stream.py "$ENVELOPE"

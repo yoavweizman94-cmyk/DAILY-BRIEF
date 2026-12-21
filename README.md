@@ -94,8 +94,9 @@ TRADINGECONOMICS_KEY=key:secret
   (וזו הסיבה ששרת ה-MCP remy-mcp נכשל מולו). המשיכה נעשית ב-[ingest/rmi_pull.py](ingest/rmi_pull.py):
   חיקוי דפדפן, `Accept: application/json` מפורש (אחרת חוזר XML של 6.6MB),
   וסינון תאריכים מקומי — פילטרי התאריכים בצד השרת אינם מיושמים.
-- **MCP**: שניים. `israel-statistics` (למ"ס, דורש Node.js — ב-CI מותקן אוטומטית)
-  ו-`nadlan` (עסקאות נדל"ן מ-Govmap/רשות המסים, פייתון).
+- **MCP**: אחד, `nadlan` (עסקאות נדל"ן מ-Govmap/רשות המסים, פייתון).
+  `israel-statistics` הוסר ב-21/12/2026: החבילה נמחקה מ-npm, ו-`npx -y` על שם שאין לו
+  בעלים מריץ ב-CI, לצד הסודות, את מה שיפרסם מי שיתפוס אותו. הלמ"ס מגיע מ-cbs-watch.
   שרת `remy-land-authority` הוסר מ-`.mcp.json` — ה-API של רמ"י חוסם את
   ספריית ה-HTTP שהוא משתמש בה, ובמקומו יש `ingest/rmi_pull.py`. ה-clone של
   `vendor/remy-mcp` עדיין מתבצע ב-run_daily.sh, אך רק בשביל טבלת קודי היישוב שבו.

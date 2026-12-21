@@ -24,8 +24,8 @@
 tlv-tase-view/
 ├── CLAUDE.md                  # הקובץ הזה
 ├── .claude/skills/            # israeli-statistics, israeli-land-tenders, israeli-real-estate
-├── .mcp.json                  # israel-statistics (למ"ס) + nadlan (עסקאות Govmap) + tlv-tase-view (שרת ה-MCP של האתר, לסשנים אינטראקטיביים)
-├── config/mcp.brief.json      # רק למ"ס + nadlan — מה שמהדורת הברייף טוענת (run_daily.sh)
+├── .mcp.json                  # nadlan (עסקאות Govmap) + tlv-tase-view (שרת ה-MCP של האתר, לסשנים אינטראקטיביים)
+├── config/mcp.brief.json      # רק nadlan — מה שמהדורת הברייף טוענת (run_daily.sh)
 ├── vendor/                    # clone-on-demand, מחוץ לגיט: nadlan-mcp, remy-mcp
 ├── config/
 │   ├── companies.yaml         # יקום הכיסוי + פרופילי סקטור + קטלוג דרייברים
@@ -156,8 +156,9 @@ tlv-tase-view/
 3. **מאקרו ישראל.** הפעל את הסקיל `israeli-statistics` וב­דוק אם פורסמו היום או אתמול:
    מדד המחירים לצרכן, מדד מחירי דירות, מדד תשומות הבנייה, התחלות/גמר בנייה.
    פרסום חדש = אייטם חובה ברמה 3 עם ניתוח השלכות על הסקטורים הרלוונטיים.
-   **`pack/cbs.jsonl` הוא המקור הראשי לפרסומי הלמ"ס**, והסקיל משלים אותו. הסקיל נשען על
-   שרת MCP שאינו רואה את ההודעות לתקשורת: ב-10/11/2026 נכתב "אין פרסום חדש של הלמ"ס"
+   **`pack/cbs.jsonl` הוא המקור הראשי לפרסומי הלמ"ס**, והסקיל משלים אותו. הסקיל שולף
+   סדרות מה-API של הלמ"ס ואינו רואה את ההודעות לתקשורת (שרת ה-MCP שלו הוסר ב-21/12/2026,
+   אחרי שהחבילה נמחקה מ-npm; היעדרו אינו תקלת מקור): ב-10/11/2026 נכתב "אין פרסום חדש של הלמ"ס"
    כשבעמוד הלמ"ס עמדה מהבוקר הודעה על פדיון רשתות השיווק, עם ניתוח. "אין פרסום" נכתב
    רק כששניהם ריקים. שורות `calendar: true` הן הפרסומים הצפויים — ל"מה לעקוב".
 4. **רמ"י.** קרא את `rmi.json` — הוא כבר מכיל פרסומים חדשים, תוצאות ועדה וזוכים
@@ -658,7 +659,7 @@ tlv-tase-view/
 - [x] `site/` — גנרטור סטטי מינימלי: index אחרון + ארכיון, RTL, נפרס ל-GitHub Pages.
 - [x] שליחת טלגרם: תמצית (תמונת בוקר + כותרות רמה 3) + קישור לעמוד המלא
       (`scripts/send_telegram.py`).
-- [x] `.mcp.json` — israel-statistics (npx). remy-land-authority הוסר: ה-API של רמ"י
+- [x] `.mcp.json` — israel-statistics (npx) הוסר ב-21/12/2026. remy-land-authority הוסר: ה-API של רמ"י
       חוסם את ה-HTTP client שלו, והנתונים מגיעים מ-`ingest/rmi_pull.py` במקום.
 - [ ] Secrets ב-GitHub: `ANTHROPIC_API_KEY`, `FEEDLY_TOKEN`, `GMAIL_CREDENTIALS`,
       `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` — **נשאר ליואב** (ערכים אישיים;
