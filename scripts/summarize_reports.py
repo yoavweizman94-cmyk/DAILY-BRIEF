@@ -157,9 +157,14 @@ def _who(r: dict) -> str:
     return ("פעילות החברה (מאיה):\n" + "\n".join(rows) + "\n") if rows else ""
 
 
-def summarize(batch: list[dict], coverage: str) -> list[dict] | None:
-    """הסיכומים של האצווה. None = הקריאה עצמה נכשלה (יתרה, רשת), ואז הדיווחים עוד חייבים
-    סיכום; רשימה בלי דיווח מסוים = המודל ענה ולא החזיר אותו, וניסיון חוזר יעלה שוב ושוב."""
+def summarize(batch: list[dict], coverage: str) -> tuple[list[dict], list[dict]]:
+    """(הסיכומים, הדיווחים שעוד חייבים סיכום).
+
+    **חוב הוא רק קריאה שלא חויבה** — יתרה, רשת, עומס. קריאה שחויבה ונכשלה (סירוב, פלט
+    פגום, דיווח שהמודל לא החזיר) אינה חוב: אותה אצווה הייתה נשלחת שוב בתשלום בכל מחזור,
+    עד ארבעה ימים. תשובה שנקטעה באורך נחצית ונשלחת מיד — נמדד 18/11/2026: אצווה אחת
+    הגיעה ל-16,000 טוקני פלט, ושמונת הדיווחים שבה לא סוכמו.
+    """
     payload = "\n\n".join(
         f"--- דיווח id={r['id']} | טופס {r.get('form_id','')} | "
         f"חברות: {', '.join(r.get('companies') or []) or '?'}\n"
@@ -177,10 +182,17 @@ def summarize(batch: list[dict], coverage: str) -> list[dict] | None:
         if _cli.CREDIT_RE in err:
             print("::error title=יתרת Anthropic אזלה::סיכומי מאיה אינם נכתבים. "
                   "טעינה: console.anthropic.com/settings/billing")
-        return None
+        if not usd:
+            return [], list(batch)
+        if info.get("stop") == "max_tokens" and len(batch) > 1:
+            mid = len(batch) // 2
+            print(f"  האצווה נחצית: {mid} + {len(batch) - mid}")
+            a, b = summarize(batch[:mid], coverage), summarize(batch[mid:], coverage)
+            return a[0] + b[0], a[1] + b[1]
+        return [], []
     print(f"  אצווה של {len(batch)}: ${usd:.3f}"
           + (f" · {info.get('tokens_in', 0):,} טוקנים בקלט, {info.get('tokens_out', 0):,} בפלט" if info else ""))
-    return [x for x in (res or {}).get("items") or [] if isinstance(x, dict)]
+    return [x for x in (res or {}).get("items") or [] if isinstance(x, dict)], []
 
 
 def published_ids(reports_dir: Path, day: str, back: int = CATCHUP_DAYS) -> set[str]:
@@ -258,10 +270,8 @@ def main() -> int:
     with dst.open("a", encoding="utf-8", newline="\n") as f:
         for i in range(0, len(todo), BATCH):
             batch = todo[i:i + BATCH]
-            items = summarize(batch, coverage)
-            if items is None:
-                left += batch
-                continue
+            items, owed = summarize(batch, coverage)
+            left += owed
             for s in items:
                 base = meta.get(str(s.get("id")))
                 if not base:

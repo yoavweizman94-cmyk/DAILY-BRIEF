@@ -65,8 +65,46 @@ CREDIT, SKIP = True, set()
 
 def fake_summarize(batch, coverage):
     if not CREDIT:
-        return None
-    return [{"id": r["id"], "summary": "ס", "headline": "כ"} for r in batch if r["id"] not in SKIP]
+        return [], list(batch)
+    return [{"id": r["id"], "summary": "ס", "headline": "כ"} for r in batch if r["id"] not in SKIP], []
+
+
+def check_calls() -> None:
+    """summarize עצמו, מול תשובות קבועות של ה-API: מה חוב, מה נחצה, ומה לא נשלח שוב."""
+    calls: list[int] = []
+
+    def api(limit: int = 99, err: str = "", usd: float = 0.1, stop: str = "end_turn"):
+        def ask(system, data, schema, *, info=None, **k):
+            ids = [l.split("id=")[1].split(" ")[0] for l in data.splitlines() if l.startswith("--- דיווח id=")]
+            calls.append(len(ids))
+            info.update({"stop": "max_tokens" if len(ids) > limit else stop})
+            if len(ids) > limit:
+                return None, "התשובה נקטעה", usd
+            return (None, err, usd) if err else ({"items": [{"id": i, "summary": "ס"} for i in ids]}, None, usd)
+        return ask
+
+    batch = [{"id": str(k), "title": "ת", "companies": []} for k in range(8)]
+    real, patched = sr._api.ask_json, sr.summarize
+    sr.summarize = REAL_SUMMARIZE          # החצייה קוראת לעצמה דרך שם המודול
+    cases = (
+        ("יתרה ריקה — חוב, קריאה אחת", api(err="credit balance is too low", usd=0.0), 0, 8, [8]),
+        ("נקטע בשמונה — נחצה ומושלם", api(limit=4), 8, 0, [8, 4, 4]),
+        ("נקטע גם בארבעה — נחצה שוב", api(limit=2), 8, 0, [8, 4, 2, 2, 4, 2, 2]),
+        ("נקטע גם בודד — עוצר ואינו חוב", api(limit=0), 0, 0, [8, 4, 2, 1, 1, 2, 1, 1, 4, 2, 1, 1, 2, 1, 1]),
+        ("סירוב ששולם עליו — אינו חוב", api(err="סירוב", stop="refusal"), 0, 0, [8]),
+        ("פלט פגום ששולם עליו — אינו חוב", api(err="פלט שאינו JSON"), 0, 0, [8]),
+    )
+    try:
+        for name, fn, n_items, n_owed, want in cases:
+            calls.clear()
+            sr._api.ask_json = fn
+            items, owed = REAL_SUMMARIZE(batch, "")
+            check(name, (len(items), len(owed), calls) == (n_items, n_owed, want), (len(items), len(owed), calls))
+    finally:
+        sr._api.ask_json, sr.summarize = real, patched
+
+
+REAL_SUMMARIZE = sr.summarize
 
 
 def cycle(root: Path, fetched: list[str]) -> int:
@@ -168,6 +206,9 @@ def main() -> int:
         Clock.at = datetime(2026, 12, 23, 0, 20, tzinfo=TZ)
         cycle(root, [])
         check("סוכם במחזור שאחרי חצות", "400" in got())
+
+        print("קריאות שנכשלו")
+        check_calls()
 
         print("קצוות")
         now = datetime(2026, 12, 21, 12, 0, tzinfo=TZ)
