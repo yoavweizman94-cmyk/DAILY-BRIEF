@@ -247,7 +247,8 @@ PRIOR="$(for d in $PRIOR_DAYS; do ls output/brief_"$d"*.md 2>/dev/null; done | g
 PROMPT="היום $DATE, מהדורת $ED_HE, השעה $(date +%H:%M) שעון ישראל. \
 בצע את הפייפליין היומי לפי CLAUDE.md: קרא את הקבצים ב-data/raw/$DATE/, \
 ובתוכם את data/raw/$DATE/pack/ — קלט מעוכל שמחליף את הקבצים הגדולים: \
-companies.txt (רשימת הכיסוי, הפרופילים והדרייברים), nadlan.json (תמונת \
+companies.txt (רשימת הכיסוי, הפרופילים והדרייברים — שורה לחברה, כ-500 שורות; ארוך לקריאה \
+אחת, ולכן שני חלקים עם offset ו-limit, או Grep לשם חברה עם output_mode content), nadlan.json (תמונת \
 שוק הדיור מחושבת — מצרף, ערים, רבעונים, יד שנייה בנפרד, ערים חסרות), \
 ו-otc.jsonl/offex.jsonl/jumbo.jsonl (העסקאות של הימים האחרונים בלבד), \
 ו-maya_summaries.jsonl — גוף הדיווחים: לכל דיווח שב-maya.jsonl, לפי id, סיכום שנכתב \

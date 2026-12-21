@@ -67,11 +67,13 @@ jobs:
           CONTENT_DEPLOY_KEY: ${{ secrets.CONTENT_DEPLOY_KEY }}
         run: bash scripts/content_repo.sh pull
 
-      # רק מה שצריך לשלב הזיהוי. yfinance/google-api/pypdf אינם נדרשים כאן,
+      # רק מה שצריך לשלב הזיהוי. yfinance/google-api אינם נדרשים כאן, אבל **pypdf כן**:
+      # maya_watch מושך כאן את גוף הדיווח, וברוב הטפסים המהותיים הוא ב-PDF המצורף.
+      # בלעדיו pdf_text החזיר ריק בשקט, ומ-11/08 עד 21/12/2026 הצנרת הזו סיכמה דפי שער.
       # ו-pip מהמטמון מסיים בשניות. markdown נכלל כי מחזור שבו רק אינדקס
       # הדוחות השתנה בונה את האתר בלי לעבור בשלב ההתקנה המלא.
       - name: Install collector dependencies
-        run: pip install curl_cffi pyyaml truststore certifi requests markdown
+        run: pip install curl_cffi pyyaml truststore certifi requests markdown pypdf
 
       - name: Collect new Maya reports
         id: collect

@@ -431,7 +431,12 @@ def main() -> int:
     def dump(name: str, payload) -> None:
         nonlocal written
         path = out / name
-        if isinstance(payload, list):
+        if isinstance(payload, str):
+            # **טקסט נכתב כטקסט.** json.dumps הפך את טבלת החברות לשורה אחת של 60 אלף
+            # תווים, ו-Read ו-Grep אינם יודעים להוציא ממנה חברה. כך מ-28/09 עד 21/12/2026:
+            # שורות "בחברות" נכתבו בלי תיאור הפעילות ושווי השוק שהטבלה נושאת.
+            text = payload
+        elif isinstance(payload, list):
             text = "\n".join(json.dumps(r, ensure_ascii=False) for r in payload) + "\n"
         else:
             text = json.dumps(payload, ensure_ascii=False, indent=1)

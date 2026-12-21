@@ -74,13 +74,21 @@ def pick_attachment(report: dict, kind: str = "htm") -> dict | None:
 
 MAX_PDF_BYTES = 12_000_000
 MAX_PDF_PAGES = 25
+_warned = False
 
 
 def pdf_text(session, url: str) -> str:
     """טקסט מ-PDF מצורף. ב-ת053 ו-ת930 ה-htm הוא דף שער בלבד והמהות כאן."""
+    global _warned
     try:
         from pypdf import PdfReader
     except ImportError:
+        # **ספרייה חסרה אינה "אין טקסט".** ארבעה חודשים זה חזר ריק בלי מילה, והסיכומים
+        # נכתבו מדף השער ונראו תקינים. פעם אחת לריצה, כדי שהאזהרה תיראה.
+        if not _warned:
+            _warned = True
+            print("::warning title=קובצי PDF אינם נקראים::pypdf אינו מותקן בצנרת הזו — "
+                  "הדיווחים מסוכמים מדף השער בלבד.", flush=True)
         return ""
     try:
         raw = session.get(url, timeout=90).content
