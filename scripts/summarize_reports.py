@@ -36,6 +36,14 @@ MAX_BODY = 16000   # ניתוח מתחת למספרים דורש את הביאו
 # דיווחים. אותה תקרה חלה גם במחזור שרץ בתוך צנרת הברייף (run_daily.sh).
 MAX_PER_RUN = 32
 
+# **מה שלא סוכם נרשם, והמחזור הבא חוזר אליו.** maya_watch מסתכל שש שעות אחורה, ולכן
+# דיווח שהגיע כשהיתרה הייתה ריקה יצא מהחלון ולא סוכם לעולם. נמדד 19–21/12/2026: היתרה
+# אזלה בשבת בבוקר וחזרה ביום שני, ו-60 דיווחי כיסוי של יום ראשון נשארו כותרת בלבד.
+# הקובץ יושב ליד הסיכומים, בריפו התוכן, ולכן נדחף איתם מכל צנרת. since=null = אין חוב;
+# הוא אינו נמחק, כי הדחיפה לריפו התוכן מוסיפה ומעדכנת — ומחיקה היא שינוי שקל לאבד.
+PENDING = "pending.json"
+CATCHUP_DAYS = 4          # כמה אחורה חוזרים לכל היותר: סוף שבוע שלם ועוד יום
+
 PROMPT = """אתה אנליסט מחקר של TLV TASE View. לפניך {n} דיווחים שפורסמו במאיה.
 
 הקהל: מנהל השקעות מקצועי. אל תסביר מושגי בסיס, אל תרפד.
@@ -149,7 +157,9 @@ def _who(r: dict) -> str:
     return ("פעילות החברה (מאיה):\n" + "\n".join(rows) + "\n") if rows else ""
 
 
-def summarize(batch: list[dict], coverage: str) -> list[dict]:
+def summarize(batch: list[dict], coverage: str) -> list[dict] | None:
+    """הסיכומים של האצווה. None = הקריאה עצמה נכשלה (יתרה, רשת), ואז הדיווחים עוד חייבים
+    סיכום; רשימה בלי דיווח מסוים = המודל ענה ולא החזיר אותו, וניסיון חוזר יעלה שוב ושוב."""
     payload = "\n\n".join(
         f"--- דיווח id={r['id']} | טופס {r.get('form_id','')} | "
         f"חברות: {', '.join(r.get('companies') or []) or '?'}\n"
@@ -167,14 +177,14 @@ def summarize(batch: list[dict], coverage: str) -> list[dict]:
         if _cli.CREDIT_RE in err:
             print("::error title=יתרת Anthropic אזלה::סיכומי מאיה אינם נכתבים. "
                   "טעינה: console.anthropic.com/settings/billing")
-        return []
+        return None
     print(f"  אצווה של {len(batch)}: ${usd:.3f}"
           + (f" · {info.get('tokens_in', 0):,} טוקנים בקלט, {info.get('tokens_out', 0):,} בפלט" if info else ""))
     return [x for x in (res or {}).get("items") or [] if isinstance(x, dict)]
 
 
-def published_ids(reports_dir: Path, day: str) -> set[str]:
-    """מזהי הדיווחים שכבר סוכמו ופורסמו, היום ואתמול, ב-output/reports של ריפו התוכן.
+def published_ids(reports_dir: Path, day: str, back: int = CATCHUP_DAYS) -> set[str]:
+    """מזהי הדיווחים שכבר סוכמו ופורסמו, היום ובימים שלפניו, ב-output/reports של ריפו התוכן.
 
     **מה שכבר סוכם אינו מסוכם שוב.** data/raw אינו בגיט, ולכן בכל ריצה על מכונה
     חדשה maya_summaries.jsonl של היום ריק. filter_new מחזיר כל דיווח שנראה לראשונה
@@ -184,8 +194,8 @@ def published_ids(reports_dir: Path, day: str) -> set[str]:
     output/reports נמשך בתחילת כל ריצה, ולכן הוא הרשומה של מה שכבר שולם עליו.
     """
     ids: set[str] = set()
-    for d in (day, (date.fromisoformat(day) - timedelta(days=1)).isoformat()):
-        p = reports_dir / f"{d}.jsonl"
+    for k in range(back + 1):
+        p = reports_dir / f"{(date.fromisoformat(day) - timedelta(days=k)).isoformat()}.jsonl"
         if not p.exists():
             continue
         for line in p.read_text(encoding="utf-8").splitlines():
@@ -195,6 +205,24 @@ def published_ids(reports_dir: Path, day: str) -> set[str]:
                 except ValueError:
                     continue
     return ids
+
+
+def pending_since(reports_dir: Path) -> str | None:
+    """זמן הפרסום של הדיווח הוותיק ביותר שעוד חייב סיכום, או None."""
+    try:
+        return json.loads((reports_dir / PENDING).read_text(encoding="utf-8")).get("since") or None
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+def set_pending(reports_dir: Path, left: list[dict]) -> None:
+    """רושם את החוב שנשאר (או שאין). נכתב רק כשהוא השתנה, כדי שמחזור רגיל לא ידחוף קומיט."""
+    since = min((r.get("ts") or "" for r in left), default="") or None
+    if since == pending_since(reports_dir):
+        return
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    (reports_dir / PENDING).write_text(
+        json.dumps({"since": since, "count": len(left)}, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def main() -> int:
@@ -213,12 +241,15 @@ def main() -> int:
                 if l.strip()}
     done |= published_ids(ROOT / "output" / "reports", day)
 
-    todo = [r for r in rows if r.get("summarize") and r["id"] not in done]
+    reports = ROOT / "output" / "reports"
+    todo = list({r["id"]: r for r in rows if r.get("summarize") and r["id"] not in done}.values())
+    left: list[dict] = []                       # חייבים סיכום גם אחרי המחזור הזה
     if len(todo) > MAX_PER_RUN:
         print(f"נמצאו {len(todo)} לסיכום; מסכמים {MAX_PER_RUN} והשאר במחזור הבא")
-        todo = todo[:MAX_PER_RUN]
+        todo, left = todo[:MAX_PER_RUN], todo[MAX_PER_RUN:]
     if not todo:
-        print(f"אין דיווחים חדשים לסיכום ({len(done)} כבר סוכמו היום)")
+        print(f"אין דיווחים חדשים לסיכום ({len(done)} כבר סוכמו)")
+        set_pending(reports, [])
         return 0
 
     meta = {r["id"]: r for r in todo}
@@ -227,7 +258,11 @@ def main() -> int:
     with dst.open("a", encoding="utf-8", newline="\n") as f:
         for i in range(0, len(todo), BATCH):
             batch = todo[i:i + BATCH]
-            for s in summarize(batch, coverage):
+            items = summarize(batch, coverage)
+            if items is None:
+                left += batch
+                continue
+            for s in items:
                 base = meta.get(str(s.get("id")))
                 if not base:
                     continue
@@ -250,7 +285,9 @@ def main() -> int:
                 }, ensure_ascii=False) + "\n")
                 written += 1
 
-    print(f"סוכמו {written}/{len(todo)} דיווחים → {dst}")
+    set_pending(reports, left)
+    print(f"סוכמו {written}/{len(todo)} דיווחים → {dst}"
+          + (f" · {len(left)} ממתינים למחזור הבא" if left else ""))
     return 0 if written else 1
 
 

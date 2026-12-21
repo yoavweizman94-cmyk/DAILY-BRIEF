@@ -29,7 +29,27 @@ from _state import connect, filter_new
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from summarize_reports import CATCHUP_DAYS, MAX_PER_RUN, pending_since, published_ids  # noqa: E402
+
 IL_TZ = ZoneInfo("Asia/Jerusalem")
+REPORTS = ROOT / "output" / "reports"
+
+
+def window_start(now: datetime, lookback_h: int, since: str | None) -> datetime:
+    """תחילת החלון: שש שעות אחורה — או הדיווח הוותיק ביותר שעוד חייב סיכום, אם הוא מוקדם
+    יותר (summarize_reports.PENDING). לכל היותר CATCHUP_DAYS: תקלה ארוכה מזה אינה הופכת
+    כל מחזור למשיכה של שבועות."""
+    start = now - timedelta(hours=lookback_h)
+    try:
+        owed = datetime.fromisoformat(since) if since else None
+    except ValueError:
+        owed = None
+    if owed is None:
+        return start
+    if owed.tzinfo is None:
+        owed = owed.replace(tzinfo=IL_TZ)
+    return max(min(start, owed), now - timedelta(days=CATCHUP_DAYS))
 
 
 def load_coverage() -> dict[int, dict]:
@@ -47,7 +67,9 @@ def main() -> int:
 
     coverage = load_coverage()
     now = datetime.now(IL_TZ)
-    since = now - timedelta(hours=lookback_h)
+    recent = now - timedelta(hours=lookback_h)
+    since = window_start(now, lookback_h, pending_since(REPORTS))
+    done = published_ids(REPORTS, now.date().isoformat())
 
     maya = MayaSession()
     raw = maya.reports_days(since.date(), now.date())
@@ -61,24 +83,31 @@ def main() -> int:
         if pub >= since:
             fresh_window.append((it, pub))
 
+    def wanted(it: dict) -> bool:
+        if scope == "all":
+            return True
+        hit = any(c.get("companyId") in coverage for c in (it.get("companies") or []))
+        return hit or (scope != "coverage" and (it.get("formId") or "").strip() in material_forms)
+
     con = connect()
     new_ids = filter_new(con, "maya_watch", [str(i["id"]) for i, _ in fresh_window])
     con.close()
-    new_items = [(i, p) for i, p in fresh_window if str(i["id"]) in new_ids]
+    # **נראה אינו סוכם.** new_ids אומר מתי הדיווח נראה לראשונה; מה שנראה אתמול ולא סוכם —
+    # יתרה ריקה, תקרת המחזור, חצות — נחשב "ישן" ונעלם. לכן מועמד לסיכום נבחר לפי מה
+    # שפורסם בפועל. החדשים קודמים לחוב, והגוף נמשך רק למה שהמחזור הזה יכול לסכם.
+    owed = [(i, p) for i, p in fresh_window if wanted(i) and str(i["id"]) not in done]
+    owed.sort(key=lambda x: (x[1] < recent, x[1]))
+    todo_ids = {str(i["id"]) for i, _ in owed[:MAX_PER_RUN]}
+    new_items = owed + [(i, p) for i, p in fresh_window if not wanted(i) and str(i["id"]) in new_ids]
 
     rows, fetched = [], 0
-    for it, pub in sorted(new_items, key=lambda x: x[1]):
+    for it, pub in new_items:
         hits = [c for c in (it.get("companies") or []) if c.get("companyId") in coverage]
         form = (it.get("formId") or "").strip()
-        if scope == "coverage":
-            summarize = bool(hits)
-        elif scope == "all":
-            summarize = True
-        else:                                   # material
-            summarize = bool(hits) or (form in material_forms)
+        summarize = wanted(it)
 
         text, file_url = ("", None)
-        if summarize:
+        if str(it["id"]) in todo_ids:
             text, file_url = fetch_text(maya._s, it)
             fetched += 1
 
@@ -105,8 +134,8 @@ def main() -> int:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
     cov = sum(1 for r in rows if r["coverage"])
-    print(f"נכתב {path} | חלון {lookback_h}ש: {len(fresh_window)} דיווחים, "
-          f"{len(rows)} חדשים, {fetched} נשלפו לסיכום ({cov} של חברות כיסוי) | scope={scope}")
+    print(f"נכתב {path} | חלון מ-{since:%d/%m %H:%M}: {len(fresh_window)} דיווחים, "
+          f"{len(owed)} בלי סיכום, {fetched} נשלפו לסיכום ({cov} של חברות כיסוי) | scope={scope}")
     return 0
 
 
