@@ -1,12 +1,4 @@
 {
- "1777384": {
-  "link": "https://us06web.zoom.us/webinar/register/WN_suyFmS6-RvCcTDnm0FgP_A",
-  "certain": true,
-  "known": [
-   "https://us06web.zoom.us/webinar/register/WN_suyFmS6-RvCcTDnm0FgP_A"
-  ],
-  "others": []
- },
  "1779545": {
   "link": "https://us06web.zoom.us/webinar/register/WN_RTgHfitKRhGesGfMv2C-DA",
   "certain": true,
@@ -22,24 +14,6 @@
   "certain": true,
   "known": [
    "https://us02web.zoom.us/webinar/register/WN_rTuvXk8YRWKgup_gQ7eOfg"
-  ],
-  "others": []
- },
- "1781269": {
-  "link": "https://www.veidan-conferencing.com/dimri",
-  "certain": true,
-  "known": [
-   "https://www.veidan-conferencing.com/dimri"
-  ],
-  "others": [
-   "https://ir.dimri.co.il"
-  ]
- },
- "1781829": {
-  "link": "https://us06web.zoom.us/webinar/register/WN_NvmfHek3SCeGUaMQ6vxfzw",
-  "certain": true,
-  "known": [
-   "https://us06web.zoom.us/webinar/register/WN_NvmfHek3SCeGUaMQ6vxfzw"
   ],
   "others": []
  },
